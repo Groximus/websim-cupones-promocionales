@@ -104,6 +104,26 @@
             color: #8B5CF6;
         }
 
+        .tooltip-cuponera {
+            position: fixed;
+            pointer-events: none;
+            background: #111;
+            color: #fff;
+            font-size: 12px;
+            padding: 8px 10px;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+            z-index: 1100;
+            opacity: 0;
+            transform: translate(-50%, -120%);
+            transition: opacity 0.15s ease-out;
+            white-space: nowrap;
+        }
+
+        .tooltip-cuponera.visible {
+            opacity: 1;
+        }
+
         @media (max-width: 768px) {
             .grid-cuponera {
                 grid-template-columns: repeat(2, 1fr);
@@ -224,6 +244,30 @@
             if (event.target === modal) {
                 resetModal();
             }
+        });
+
+        // Tooltip for all coupon images
+        const tooltipCuponera = document.createElement('div');
+        tooltipCuponera.className = 'tooltip-cuponera';
+        tooltipCuponera.textContent = 'Haz click para copiar el cupón y dirigirte a la categoria asociada';
+        document.body.appendChild(tooltipCuponera);
+
+        const imagesCuponera = document.querySelectorAll('.image-cuponera');
+
+        imagesCuponera.forEach((img) => {
+            img.addEventListener('mouseenter', () => {
+                tooltipCuponera.classList.add('visible');
+            });
+
+            img.addEventListener('mousemove', (event) => {
+                const offset = 16;
+                tooltipCuponera.style.left = `${event.clientX + offset}px`;
+                tooltipCuponera.style.top = `${event.clientY}px`;
+            });
+
+            img.addEventListener('mouseleave', () => {
+                tooltipCuponera.classList.remove('visible');
+            });
         });
     </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
