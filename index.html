@@ -41,6 +41,8 @@
             overflow: hidden;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
             transition: transform 0.2s ease;
+            cursor: pointer;
+            position: relative;
         }
 
         .card-cuponera:hover {
@@ -48,10 +50,77 @@
             box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
         }
 
+        .card-cuponera::after {
+            content: 'Click para copiar el cupón y dirigirse a la categoria asociada';
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+            margin-bottom: 8px;
+        }
+
+        .card-cuponera:hover::after {
+            opacity: 1;
+        }
+
         .image-cuponera {
             width: 100%;
             height: auto;
             display: block;
+        }
+
+        .modal-cuponera {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-cuponera.active {
+            display: flex;
+        }
+
+        .modal-content-cuponera {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            max-width: 90%;
+        }
+
+        .modal-title-cuponera {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 16px;
+            color: #333;
+        }
+
+        .modal-text-cuponera {
+            font-size: 16px;
+            margin-bottom: 20px;
+            color: #666;
+        }
+
+        .countdown-cuponera {
+            font-size: 48px;
+            font-weight: bold;
+            color: #8B5CF6;
         }
 
         @media (max-width: 768px) {
@@ -63,6 +132,29 @@
             .container-cuponera {
                 padding: 15px;
             }
+
+            .card-cuponera::after {
+                font-size: 12px;
+                padding: 6px 10px;
+                white-space: normal;
+                max-width: 200px;
+            }
+
+            .modal-content-cuponera {
+                padding: 30px 20px;
+            }
+
+            .modal-title-cuponera {
+                font-size: 20px;
+            }
+
+            .modal-text-cuponera {
+                font-size: 14px;
+            }
+
+            .countdown-cuponera {
+                font-size: 36px;
+            }
         }
     </style>
 </head>
@@ -72,27 +164,60 @@
     <div class="container-cuponera">
         <div class="grid-cuponera">
             <div class="card-cuponera">
-                <a href="/pana15.png" class="link-cuponera">
-                    <img src="/pana15.png" alt="Pañales Promoción" class="image-cuponera">
-                </a>
+                <img src="/pana15.png" alt="Pañales Promoción" class="image-cuponera">
+            </div>
+            <div class="card-cuponera" id="perfu-card-cuponera">
+                <img src="/perfu10.png" alt="Perfumes Promoción" class="image-cuponera">
             </div>
             <div class="card-cuponera">
-                <a href="/perfu10.png" class="link-cuponera">
-                    <img src="/perfu10.png" alt="Perfumes Promoción" class="image-cuponera">
-                </a>
+                <img src="/maquillaje20.png" alt="Maquillaje Promoción" class="image-cuponera">
             </div>
             <div class="card-cuponera">
-                <a href="/maquillaje20.png" class="link-cuponera">
-                    <img src="/maquillaje20.png" alt="Maquillaje Promoción" class="image-cuponera">
-                </a>
-            </div>
-            <div class="card-cuponera">
-                <a href="/cabello30.png" class="link-cuponera">
-                    <img src="/cabello30.png" alt="Cabello Promoción" class="image-cuponera">
-                </a>
+                <img src="/cabello30.png" alt="Cabello Promoción" class="image-cuponera">
             </div>
         </div>
     </div>
+
+    <div class="modal-cuponera" id="modal-cuponera">
+        <div class="modal-content-cuponera">
+            <h2 class="modal-title-cuponera">Cupón copiado</h2>
+            <p class="modal-text-cuponera">Te redirecionaremos a la categoría del cupón selecionado</p>
+            <div class="countdown-cuponera" id="countdown-cuponera">5</div>
+        </div>
+    </div>
+
+    <script>
+        const perfuCard = document.getElementById('perfu-card-cuponera');
+        const modal = document.getElementById('modal-cuponera');
+        const countdownEl = document.getElementById('countdown-cuponera');
+
+        perfuCard.addEventListener('click', async () => {
+            // Copy to clipboard
+            try {
+                await navigator.clipboard.writeText('Perfu10');
+            } catch (err) {
+                console.error('Failed to copy:', err);
+            }
+
+            // Show modal
+            modal.classList.add('active');
+
+            // Start countdown
+            let count = 5;
+            countdownEl.textContent = count;
+
+            const interval = setInterval(() => {
+                count--;
+                countdownEl.textContent = count;
+
+                if (count <= 0) {
+                    clearInterval(interval);
+                    modal.classList.remove('active');
+                    countdownEl.textContent = '5';
+                }
+            }, 1000);
+        });
+    </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 </body>
 </html>
