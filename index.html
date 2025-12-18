@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cupones Promocionales</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans', sans-serif;
+            background: #fff;
+        }
+
+        .banner-cuponera {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container-cuponera {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .grid-cuponera {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .card-cuponera {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease;
+        }
+
+        .card-cuponera:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .image-cuponera {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .grid-cuponera {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+
+            .container-cuponera {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <img src="/Cuponera.jpg" alt="Cuponera Banner" class="banner-cuponera">
+    
+    <div class="container-cuponera">
+        <div class="grid-cuponera">
+            <div class="card-cuponera">
+                <img src="/pana15.png" alt="Pañales Promoción" class="image-cuponera">
+            </div>
+            <div class="card-cuponera">
+                <img src="/perfu10.png" alt="Perfumes Promoción" class="image-cuponera">
+            </div>
+            <div class="card-cuponera">
+                <img src="/maquillaje20.png" alt="Maquillaje Promoción" class="image-cuponera">
+            </div>
+            <div class="card-cuponera">
+                <img src="/cabello30.png" alt="Cabello Promoción" class="image-cuponera">
+            </div>
+        </div>
+    </div>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
+
