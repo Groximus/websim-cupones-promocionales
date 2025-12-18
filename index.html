@@ -57,29 +57,7 @@
             position: relative;
         }
 
-        .image-cuponera::after {
-            content: 'Haz click para copiar el cupón y dirigirte a la categoria asociada';
-            position: absolute;
-            bottom: 100%;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(0, 0, 0, 0.9);
-            color: white;
-            padding: 8px 12px;
-            border-radius: 6px;
-            font-size: 14px;
-            white-space: normal;
-            max-width: 250px;
-            text-align: center;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.2s ease;
-            margin-bottom: 8px;
-        }
-
-        .image-cuponera:hover::after {
-            opacity: 1;
-        }
+        
 
         .modal-cuponera {
             display: none;
@@ -136,12 +114,7 @@
                 padding: 15px;
             }
 
-            .image-cuponera::after {
-                font-size: 12px;
-                padding: 6px 10px;
-                white-space: normal;
-                max-width: 200px;
-            }
+            
 
             .modal-content-cuponera {
                 padding: 30px 20px;
